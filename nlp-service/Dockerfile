@@ -18,7 +18,7 @@
 
 # Pinned by digest for OpenSSF Scorecard Pinned-Dependencies. Dependabot's
 # docker ecosystem (.github/dependabot.yml) bumps weekly.
-FROM python:3.11-slim@sha256:6d85378d88a19cd4d76079817532d62232be95757cb45945a99fec8e8084b9c2
+FROM python:3.14-slim@sha256:c845af9399020c7e562969a13689e929074a10fd057acd1b1fad06a2fb068e97
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
