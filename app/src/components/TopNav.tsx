@@ -31,6 +31,7 @@ import {
   type KeyboardEvent,
 } from 'react';
 import { PAGE_TYPE_VAR } from '../lib/page-type-palette';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_ITEMS = [
   { href: '/',     label: 'Home', isActive: (p: string) => p === '/' },
@@ -365,6 +366,9 @@ export default function TopNav() {
             </div>
           )}
         </div>
+
+        {/* Theme toggle */}
+        <ThemeToggle />
 
         {/* Settings */}
         <Link

@@ -144,6 +144,24 @@ export async function POST(request: Request) {
       return NextResponse.json({ answer: metaAnswer, citations: [], pages_used: [] });
     }
 
+    const DEMO_CHAT_NO_BACKEND =
+      process.env.CHAT_DEMO_NO_BACKEND === '1' ||
+      process.env.CHAT_DEMO_MODE === '1';
+
+    if (DEMO_CHAT_NO_BACKEND) {
+      const demoAnswer =
+        'Demo mode: this is a canned response without any backend call. ' +
+        'The chat UI is working, but the answer is not generated from your wiki.';
+      insertChatMessage({
+        session_id: sessionId,
+        role: 'assistant',
+        content: demoAnswer,
+        citations: [],
+        pages_used: [],
+      });
+      return NextResponse.json({ answer: demoAnswer, citations: [], pages_used: [] });
+    }
+
     // 2. Retrieve relevant pages
     const pages = await retrievePages(question, 10, resolvedModel);
 

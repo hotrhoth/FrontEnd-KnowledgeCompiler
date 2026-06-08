@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const path = require('path');
+
 const nextConfig = {
   // Standalone output produces a self-contained build suitable for Docker.
   // See https://nextjs.org/docs/app/api-reference/config/next-config-js/output
@@ -19,6 +21,13 @@ const nextConfig = {
   // better-sqlite3 is a native Node addon; Next.js must not bundle it.
   // Moved from experimental.serverComponentsExternalPackages in Next.js 15+.
   serverExternalPackages: ['better-sqlite3'],
+
+  webpack(config) {
+    config.resolve = config.resolve || {};
+    config.resolve.alias = config.resolve.alias || {};
+    config.resolve.alias['lucide-react'] = path.resolve(__dirname, 'node_modules/lucide-react/dist/cjs/lucide-react.js');
+    return config;
+  },
 };
 
 module.exports = nextConfig;
