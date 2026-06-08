@@ -13,7 +13,7 @@ markitdown[all]==0.1.5
 # transcript signal explicitly, which only the direct API exposes.
 # markitdown[all]==0.1.5 constrains ~=1.0.0; Dockerfile upgrades to 1.2.x
 # after pip install (1.0.x breaks on current YouTube timedtext responses).
-youtube-transcript-api~=1.0.0
+youtube-transcript-api~=1.2.4
 # Commit 4: LLM compile. Use google-genai NOT google-generativeai (deprecated 2025-Q1).
 google-genai==2.4.0
 # Commit 4: async token-bucket rate limiter. Single uvicorn worker only —
